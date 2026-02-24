@@ -1,0 +1,188 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* ===================================================== */
+/*                NVA.HOMES GLOBAL THEME                 */
+/* ===================================================== */
+
+:root {
+  --background: #f6f1eb;
+  --card: #ffffff;
+  --primary: #1f1f1f;
+  --accent: #c8b6a6;
+  --soft: #e9e1d8;
+  --text-main: #2d2a26;
+  --text-soft: #6b665f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===================================================== */
+/*                     UTILITIES                         */
+/* ===================================================== */
+
+@layer utilities {
+  /* Hide Scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Modern Input Floating Fix */
+  input:focus ~ label,
+  input:not(:placeholder-shown) ~ label {
+    @apply -translate-y-2 text-xs;
+  }
+
+  /* Autofill Fix */
+  input:-webkit-autofill,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset;
+    -webkit-text-fill-color: #212121;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+}
+
+/* ===================================================== */
+/*                     COMPONENTS                        */
+/* ===================================================== */
+
+@layer components {
+
+  /* Container */
+  .content-container {
+    @apply max-w-[1440px] w-full mx-auto px-6;
+  }
+
+  /* Premium Button */
+  .contrast-btn {
+    @apply px-6 py-3 rounded-full bg-[#1f1f1f] text-white text-sm tracking-wider transition duration-300 hover:bg-[#333];
+  }
+
+  /* Soft Card */
+  .nva-card {
+    @apply bg-white rounded-2xl shadow-sm hover:shadow-md transition duration-300;
+  }
+
+  /* Section Spacing */
+  .nva-section {
+    @apply py-16 md:py-24;
+  }
+
+  /* Typography */
+  .text-xsmall-regular {
+    @apply text-[10px] leading-4 font-normal;
+  }
+
+  .text-small-regular {
+    @apply text-xs leading-5 font-normal;
+  }
+
+  .text-base-regular {
+    @apply text-sm leading-6 font-normal;
+  }
+
+  .text-large-regular {
+    @apply text-base leading-6 font-normal;
+  }
+
+  .text-xl-regular {
+    @apply text-2xl leading-[36px] font-light;
+  }
+
+  .text-2xl-regular {
+    @apply text-[30px] leading-[48px] font-light;
+  }
+
+  .text-3xl-regular {
+    @apply text-[36px] leading-[52px] font-light;
+  }
+
+}
+
+/* ===================================================== */
+/*                 GLOBAL ELEMENT STYLES                 */
+/* ===================================================== */
+
+/* Headings */
+h1, h2, h3 {
+  letter-spacing: 0.04em;
+  font-weight: 300;
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+  padding: 10px 14px;
+  transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #c8b6a6;
+  box-shadow: 0 0 0 2px rgba(200, 182, 166, 0.2);
+}
+
+/* Links */
+a {
+  transition: all 0.2s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 10px;
+}
+
+/* ===================================================== */
+/*              CART & CHECKOUT ENHANCEMENTS             */
+/* ===================================================== */
+
+[data-testid="cart-container"],
+[data-testid="checkout-container"] {
+  background: var(--background);
+}
+
+[data-testid="cart-item"] {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+button {
+  transition: all 0.2s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
