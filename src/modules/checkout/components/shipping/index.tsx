@@ -125,7 +125,8 @@ const Shipping: React.FC<ShippingProps> = ({
           {!isOpen && cart.shipping_methods?.length ? (
             <CheckCircleSolid />
           ) : null}
-        </Heading>
+        </Heading><br />
+        <p className="text-sm text-ui-fg-muted"><b>Free delivery above order of 499</b></p>
 
         {!isOpen && cart.shipping_methods?.length ? (
           <button
